@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Not used: GiziPedia keeps contribution photos in Firestore so the project stays on the free
+// Spark plan. If the project ever moves to Blaze and enables Cloud Storage, keep everything closed.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

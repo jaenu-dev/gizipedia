@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GiziPedia</string>
+    <string name="opening_tagline">Cek halal, alergen &amp; gizi</string>
+    <string name="opening_loading">Menyiapkan GiziPedia</string>
+    <string name="tagline">Ensiklopedia gizi, halal, dan alergen di genggamanmu.</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Beranda</string>
+    <string name="tab_history">Riwayat</string>
+    <string name="tab_encyclopedia">Ensiklopedia</string>
+    <string name="tab_profile">Profil</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Kembali</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_add_product">Tambahkan produk ini</string>
+    <string name="action_check_bpjph">Cek sertifikat halal di BPJPH</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_refresh">Muat ulang dari internet</string>
+    <string name="action_remove">Hapus baris ini</string>
+    <string name="action_remove_named">Hapus %1$s</string>
+    <string name="action_report">Laporkan data yang salah</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="action_scan_label">Scan label komposisi</string>
+    <string name="action_send">Kirim</string>
+    <string name="action_undo">Urungkan</string>
+
+    <!-- Fixed wording: indication, never verdict -->
+    <string name="disclaimer_short">Hasil ini adalah indikasi dari teks yang terbaca, bukan sertifikat halal atau saran medis. Selalu periksa label dan sertifikat resmi.</string>
+    <string name="disclaimer_onboarding">GiziPedia membantu menandai bahan yang perlu diwaspadai. GiziPedia tidak menetapkan status halal dan tidak menggantikan saran dokter. Data bisa tidak lengkap atau salah.</string>
+    <string name="halal_haram_title">Ditemukan bahan haram</string>
+    <string name="halal_haram_body">Ada bahan yang dalam daftar kami tergolong tidak halal. Ketuk barisnya untuk melihat alasannya.</string>
+    <string name="halal_check_title">Ada bahan yang perlu dicek</string>
+    <string name="halal_check_body">Status bahan ini bergantung pada sumbernya. Cek sertifikat halal produk atau tanyakan ke produsen.</string>
+    <string name="halal_none_title">Tidak ditemukan bahan kritis pada teks yang terbaca</string>
+    <string name="halal_none_body">Ini bukan berarti produk pasti halal. Cek sertifikat halal resmi untuk kepastian.</string>
+    <string name="allergen_contains">Mengandung: %1$s</string>
+    <string name="allergen_may_contain">Mungkin mengandung: %1$s</string>
+    <string name="allergen_alert_body">Sesuai profil alergimu. Periksa kembali label kemasan.</string>
+    <string name="allergen_not_detected">Alergen di profilmu tidak terdeteksi dari teks. Tetap periksa label.</string>
+    <string name="allergen_no_profile">Profil alergi belum diatur</string>
+    <string name="allergen_no_profile_body">Ketuk untuk memilih alergen yang perlu diwaspadai.</string>
+    <string name="allergen_from_product_data">Disebut di data produk</string>
+    <string name="estimate_label">Perkiraan berdasarkan TKPI, bukan hasil uji lab.</string>
+    <string name="source_off">Data: Open Food Facts (ODbL), disusun oleh relawan dan bisa keliru.</string>
+    <string name="source_gizipedia">Data: kontribusi pengguna GiziPedia, sudah diverifikasi admin.</string>
+
+    <!-- Panel sections and pills -->
+    <string name="section_allergen">Alergen</string>
+    <string name="section_critical">Bahan kritis</string>
+    <string name="section_composition">Komposisi</string>
+    <string name="section_nutrition">Informasi Nilai Gizi</string>
+    <string name="section_status">Status</string>
+    <string name="critical_none">Tidak ada bahan kritis</string>
+    <string name="finding_may_contain_note">(disebut sebagai kemungkinan jejak)</string>
+    <string name="pill_haram">Haram</string>
+    <string name="pill_check">Perlu dicek</string>
+    <string name="pill_info">Info</string>
+    <string name="pill_allergen">Alergen</string>
+    <string name="pill_contains">Mengandung</string>
+    <string name="pill_may_contain">Mungkin</string>
+    <string name="pill_detected">Terdeteksi</string>
+    <string name="pill_in_profile">Ada di profilmu</string>
+    <string name="pill_possible">Mungkin ada</string>
+
+    <!-- Home -->
+    <string name="home_scan_barcode">Scan barcode</string>
+    <string name="home_scan_label">Scan label komposisi</string>
+    <string name="home_unlabeled">Makanan tanpa label</string>
+    <string name="home_search_hint">Cari bahan atau kode E, mis. E471</string>
+    <string name="home_profile_title">Profil alergimu</string>
+    <string name="home_profile_empty">Belum ada. Ketuk untuk mengatur.</string>
+    <string name="home_recent_title">Terakhir dicek</string>
+    <string name="home_head_1">Ayo cek</string>
+    <string name="home_head_2">makananmu hari ini</string>
+    <string name="home_scan_body">Arahkan kamera ke barcode kemasan.</string>
+    <string name="home_gallery_short">Dari galeri</string>
+    <string name="home_label_body">Foto daftar komposisinya</string>
+    <string name="home_unlabeled_body">Gorengan, bakso, dan lainnya</string>
+    <string name="home_see_all">Lihat semua</string>
+    <string name="home_allergy_filter">Atur profil alergi</string>
+
+    <!-- Scanning -->
+    <string name="scan_invalid_code">Kode ini bukan barcode produk (EAN/UPC) yang valid.</string>
+    <string name="scan_no_barcode_in_photo">Tidak ada barcode di foto itu. Coba foto yang lebih dekat dan terang.</string>
+    <string name="scan_failed">Barcode tidak terbaca. Coba lagi, atau scan label komposisinya.</string>
+    <string name="scan_module_downloading">Pemindai sedang diunduh oleh Google Play services. Tunggu sebentar lalu coba lagi.</string>
+    <string name="camera_unavailable">Kamera tidak bisa dibuka. Pilih foto dari galeri.</string>
+
+    <!-- Product -->
+    <string name="product_title">Hasil produk</string>
+    <string name="product_loading">Mencari data produk…</string>
+    <string name="product_unnamed">Produk tanpa nama</string>
+    <string name="product_not_found_title">Produk belum ada di basis data</string>
+    <string name="product_not_found_body">Barcode %1$s belum tercatat. Scan label komposisinya untuk tetap dicek.</string>
+    <string name="product_no_ingredients_title">Komposisi belum tersedia</string>
+    <string name="product_no_ingredients_body">Data produk ini tidak memuat komposisi. Scan labelnya supaya bisa dicek.</string>
+    <string name="nutrition_per">per %1$s</string>
+    <string name="nutrition_serving">Takaran saji</string>
+    <string name="nutrient_energy">Energi</string>
+    <string name="nutrient_fat">Lemak total</string>
+    <string name="nutrient_saturated_fat">Lemak jenuh</string>
+    <string name="nutrient_carbs">Karbohidrat</string>
+    <string name="nutrient_sugars">Gula</string>
+    <string name="nutrient_fiber">Serat pangan</string>
+    <string name="nutrient_protein">Protein</string>
+    <string name="nutrient_salt">Garam</string>
+    <string name="bpjph_hint">Nama produk sudah disalin. Tempel di kolom pencarian situs BPJPH bila belum terisi.</string>
+    <string name="error_offline_title">Kamu sedang offline</string>
+    <string name="error_offline_body">Tidak ada koneksi internet. Scan label tetap bisa dipakai tanpa internet.</string>
+    <string name="error_generic_title">Ada yang tidak beres</string>
+    <string name="error_generic_body">Coba lagi sebentar lagi.</string>
+
+    <!-- Report -->
+    <string name="report_title">Laporkan data yang salah</string>
+    <string name="report_reason_composition">Komposisi salah</string>
+    <string name="report_reason_nutrition">Informasi gizi salah</string>
+    <string name="report_reason_identity">Nama, merek, atau foto salah</string>
+    <string name="report_reason_other">Lainnya</string>
+    <string name="report_note">Keterangan</string>
+    <string name="report_note_hint">Minimal 10 karakter. Sebutkan apa yang benar.</string>
+    <string name="report_sent">Terima kasih, laporan akan diperiksa admin.</string>
+    <string name="report_failed">Laporan gagal dikirim. Coba lagi.</string>
+
+    <!-- Label scan -->
+    <string name="label_title">Scan label komposisi</string>
+    <string name="label_howto_title">Cara foto label</string>
+    <string name="label_howto_subtitle">Supaya teksnya terbaca</string>
+    <string name="label_tip_1">Foto bagian KOMPOSISI saja, bukan seluruh kemasan.</string>
+    <string name="label_tip_2">Ratakan kemasan dan cari tempat yang terang.</string>
+    <string name="label_tip_3">Pegang HP sejajar dengan tulisan, jangan miring.</string>
+    <string name="label_take_photo">Ambil foto</string>
+    <string name="label_from_gallery">Pilih dari galeri</string>
+    <string name="label_type_manually">Ketik komposisi sendiri</string>
+    <string name="label_reading">Membaca teks…</string>
+    <string name="label_ocr_failed">Teks tidak bisa dibaca. Coba foto ulang.</string>
+    <string name="label_ocr_too_little">Teks yang terbaca terlalu sedikit. Foto lebih dekat ke bagian komposisi.</string>
+    <string name="label_edit_title">Periksa teksnya</string>
+    <string name="label_edit_body">Bandingkan dengan label dan perbaiki kata yang salah baca. Analisis memakai teks ini persis.</string>
+    <string name="label_text_field">Komposisi</string>
+    <string name="label_analyze">Analisis</string>
+    <string name="label_retake">Foto ulang</string>
+    <string name="label_edit_text">Ubah teks</string>
+    <string name="label_history_title">Label: %1$s</string>
+
+    <!-- Unlabeled -->
+    <string name="unlabeled_title">Makanan tanpa label</string>
+    <string name="unlabeled_intro">Pilih jenis makanannya. GiziPedia menunjukkan bagian yang perlu ditanyakan dan pertanyaan sopan untuk penjual.</string>
+    <string name="unlabeled_pick">Pilih jenis makanan</string>
+    <string name="unlabeled_photo">Foto makanan</string>
+    <string name="unlabeled_panel_title">Tanya Penjual: %1$s</string>
+    <string name="unlabeled_critical">Titik kritis halal</string>
+    <string name="unlabeled_allergens">Potensi alergen</string>
+    <string name="unlabeled_questions">Pertanyaan untuk penjual</string>
+    <string name="unlabeled_polite">Tanyakan dengan ramah. Penjual biasanya senang menjelaskan bahan dagangannya.</string>
+    <string name="unlabeled_disclaimer">Daftar ini panduan umum, bukan penilaian atas penjual mana pun.</string>
+
+    <!-- Nutrition estimate and food photo (enabled by the ML teammate) -->
+    <string name="nutrition_estimate_title">Perkiraan Nilai Gizi</string>
+    <string name="nutrition_search">Cari makanan, mis. bakso sapi</string>
+    <string name="nutrition_add_hint">Ketuk untuk menambah 100 g</string>
+    <string name="nutrition_portions">Porsi</string>
+    <string name="nutrition_grams">Gram</string>
+    <string name="nutrition_total">Total perkiraan</string>
+    <string name="nutrition_ai_estimate">Perkiraan AI</string>
+    <string name="photo_title">Foto makanan</string>
+    <string name="photo_tips">Foto dari atas, seluruh piring terlihat, cahaya terang.</string>
+    <string name="photo_privacy">Foto dikirim ke layanan AI Google untuk dikenali dan tidak disimpan GiziPedia.</string>
+    <string name="photo_recognizing">Mengenali makanan…</string>
+    <string name="photo_failed">Makanan belum bisa dikenali. Coba lagi atau pilih manual.</string>
+    <string name="photo_not_food">Foto ini tidak terlihat seperti makanan.</string>
+    <string name="photo_which">Ini makanan apa?</string>
+    <string name="photo_none_match">Bukan semuanya, foto ulang</string>
+    <string name="photo_ask_seller">Lihat pertanyaan untuk penjual</string>
+
+    <!-- History -->
+    <string name="history_empty_title">Belum ada riwayat</string>
+    <string name="history_empty_body">Produk dan makanan yang kamu cek akan muncul di sini. Riwayat hanya tersimpan di HP ini.</string>
+    <string name="history_empty_short">Belum ada yang dicek.</string>
+    <string name="history_go_scan">Mulai cek</string>
+    <string name="history_clear_all">Hapus semua</string>
+    <string name="history_clear_title">Hapus semua riwayat?</string>
+    <string name="history_clear_body">Riwayat di HP ini akan hilang dan tidak bisa dikembalikan.</string>
+    <string name="history_removed">Satu riwayat dihapus</string>
+    <string name="history_remove_one">Hapus riwayat %1$s</string>
+    <string name="history_type_barcode">Barcode</string>
+    <string name="history_type_label">Label</string>
+    <string name="history_type_unlabeled">Tanpa label</string>
+
+    <!-- Encyclopedia -->
+    <string name="encyclopedia_ingredients">Bahan kritis</string>
+    <string name="encyclopedia_allergens">Kelompok alergen</string>
+    <string name="encyclopedia_empty_title">Tidak ditemukan</string>
+    <string name="encyclopedia_empty_body">Belum ada bahan \"%1$s\" di daftar. Bukan berarti bahan itu bebas masalah.</string>
+    <string name="encyclopedia_draft">Daftar aturan GiziPedia versi %1$d: draf tim, sedang menunggu validasi pihak kompeten.</string>
+    <string name="ingredient_category">Kategori</string>
+    <string name="ingredient_reason">Alasan</string>
+    <string name="ingredient_codes">Kode</string>
+    <string name="ingredient_synonyms">Nama lain di label</string>
+    <string name="ingredient_allergen">Alergen terkait</string>
+    <string name="ingredient_keywords">Kata yang dikenali</string>
+    <string name="ingredient_source">Sumber</string>
+    <string name="ingredient_footer">Status halal sebuah produk hanya bisa dipastikan lewat sertifikat halal resmi.</string>
+
+    <!-- Profile -->
+    <string name="profile_allergy_title">Profil alergi</string>
+    <string name="profile_allergy_body">Pilih yang perlu diwaspadai. Disimpan hanya di HP ini.</string>
+    <string name="profile_custom_label">Kata kunci lain</string>
+    <string name="profile_custom_hint">Mis. stroberi, nanas</string>
+    <string name="profile_account_title">Akun</string>
+    <string name="profile_account_unavailable">Fitur akun belum aktif</string>
+    <string name="profile_account_unavailable_body">Build ini belum tersambung ke Firebase. Semua fitur cek tetap bisa dipakai.</string>
+    <string name="profile_account_why">Akun hanya diperlukan untuk menambahkan produk atau melaporkan data yang salah.</string>
+    <string name="profile_sign_in">Masuk atau daftar</string>
+    <string name="profile_role_user">Pengguna</string>
+    <string name="profile_role_admin">Admin</string>
+    <string name="profile_my_contributions">Kontribusi saya</string>
+    <string name="profile_moderation">Moderasi</string>
+    <string name="profile_sign_out">Keluar</string>
+    <string name="profile_delete_account">Hapus akun</string>
+    <string name="profile_delete_account_body">Menghapus akun dan kontribusimu dari server.</string>
+    <string name="profile_data_title">Data di HP ini</string>
+    <string name="profile_data_body">Riwayat dan profil alergi tidak pernah dikirim ke server.</string>
+    <string name="profile_clear_history">Hapus riwayat</string>
+    <string name="profile_clear_local">Hapus semua data lokal</string>
+    <string name="profile_clear_local_body">Riwayat, profil alergi, dan cache produk.</string>
+    <string name="profile_clear_local_confirm">Riwayat, profil alergi, dan cache produk di HP ini akan dihapus.</string>
+    <string name="profile_about">Tentang GiziPedia</string>
+
+    <!-- About and privacy -->
+    <string name="about_version">Versi aplikasi</string>
+    <string name="about_rules">Daftar aturan bahan</string>
+    <string name="about_intro_again">Tampilkan pengantar lagi</string>
+    <string name="about_sources">Sumber data dan lisensi</string>
+    <string name="about_off">Open Food Facts</string>
+    <string name="about_off_body">Data produk berlisensi Open Database License (ODbL); foto berlisensi CC BY-SA.</string>
+    <string name="about_bpjph">BPJPH</string>
+    <string name="about_bpjph_body">Pengecekan sertifikat halal resmi dibuka di situs BPJPH.</string>
+    <string name="about_font">Huruf Archivo</string>
+    <string name="about_font_body">SIL Open Font License 1.1. Ketuk untuk membaca lisensinya.</string>
+    <string name="privacy_title">Kebijakan privasi</string>
+    <string name="privacy_updated">Berlaku untuk versi ini</string>
+    <string name="privacy_local">Data di HP</string>
+    <string name="privacy_local_body">Profil alergi, riwayat, dan cache produk disimpan di HP ini saja dan bisa dihapus kapan saja dari Profil.</string>
+    <string name="privacy_off">Pencarian produk</string>
+    <string name="privacy_off_body">Saat scan barcode, nomor barcode dikirim ke Open Food Facts dan server GiziPedia untuk mengambil data produk. Tidak ada data pribadi yang ikut dikirim.</string>
+    <string name="privacy_account">Akun</string>
+    <string name="privacy_account_body">Bila membuat akun, email dan isi kontribusi atau laporanmu disimpan di Firebase (Google) untuk diverifikasi admin.</string>
+    <string name="privacy_photos">Foto</string>
+    <string name="privacy_photos_body">Foto label untuk dibaca teksnya diproses di HP. Foto kontribusi dikirim ke server hanya saat kamu menekan Kirim, setelah metadata lokasinya dibuang.</string>
+    <string name="privacy_rights">Hakmu</string>
+    <string name="privacy_rights_body">Kamu bisa menghapus akun beserta kontribusinya dari menu Profil. Pertanyaan soal data bisa disampaikan ke tim pengembang.</string>
+
+    <!-- Auth -->
+    <string name="auth_sign_in_title">Masuk</string>
+    <string name="auth_sign_up_title">Daftar</string>
+    <string name="auth_why">Akun dipakai untuk menambahkan produk dan melaporkan data yang salah. Scan tetap bisa tanpa akun.</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Kata sandi</string>
+    <string name="auth_password_rule">Minimal 8 karakter.</string>
+    <string name="auth_sign_in">Masuk</string>
+    <string name="auth_sign_up">Buat akun</string>
+    <string name="auth_have_account">Sudah punya akun? Masuk</string>
+    <string name="auth_no_account">Belum punya akun? Daftar</string>
+    <string name="auth_forgot">Lupa kata sandi</string>
+    <string name="auth_reset_sent">Tautan atur ulang kata sandi sudah dikirim bila email itu terdaftar.</string>
+    <string name="auth_privacy_note">Dengan membuat akun kamu menyetujui kebijakan privasi di menu Tentang.</string>
+    <string name="auth_error_credentials">Email atau kata sandi salah.</string>
+    <string name="auth_error_exists">Email ini sudah terdaftar. Silakan masuk.</string>
+    <string name="auth_error_weak">Kata sandi terlalu lemah. Pakai minimal 8 karakter.</string>
+    <string name="auth_error_too_many">Terlalu banyak percobaan. Tunggu beberapa menit.</string>
+    <string name="auth_error_recent_login">Demi keamanan, masukkan kata sandimu lalu coba lagi.</string>
+
+    <!-- Delete account -->
+    <string name="delete_what_title">Yang akan dihapus</string>
+    <string name="delete_what_1">Akun dan emailmu</string>
+    <string name="delete_what_2">Semua kontribusi dan fotonya</string>
+    <string name="delete_what_3">Laporan yang pernah kamu kirim</string>
+    <string name="delete_what_kept">Produk yang sudah diverifikasi tetap ada, tanpa identitasmu.</string>
+    <string name="delete_password_hint">Diperlukan bila kamu masuk sudah cukup lama.</string>
+    <string name="delete_confirm_word">HAPUS</string>
+    <string name="delete_type_word">Ketik %1$s untuk konfirmasi</string>
+    <string name="delete_local_note">Riwayat dan profil alergi di HP ini tidak ikut terhapus; hapus dari menu Profil.</string>
+
+    <!-- Contribute -->
+    <string name="contrib_title">Tambah produk</string>
+    <string name="contrib_intro">Isi sesuai label. Admin akan mencocokkan data dengan foto sebelum produk tampil.</string>
+    <string name="contrib_barcode">Barcode</string>
+    <string name="contrib_name">Nama produk</string>
+    <string name="contrib_brand">Merek</string>
+    <string name="contrib_ingredients">Komposisi</string>
+    <string name="contrib_note">Catatan untuk admin (opsional)</string>
+    <string name="contrib_photos">Foto</string>
+    <string name="contrib_photos_hint">Tanda * wajib</string>
+    <string name="contrib_photo_front">Kemasan depan</string>
+    <string name="contrib_photo_ingredients">Komposisi</string>
+    <string name="contrib_photo_nutrition">Informasi nilai gizi</string>
+    <string name="contrib_photo_missing">Belum ada foto</string>
+    <string name="contrib_photo_ready">Foto siap</string>
+    <string name="contrib_camera">Kamera</string>
+    <string name="contrib_gallery">Galeri</string>
+    <string name="contrib_review_note">Foto dikompres dan metadata lokasinya dibuang sebelum dikirim.</string>
+    <string name="contrib_sending">Mengirim kontribusi…</string>
+    <string name="contrib_sent">Terima kasih, menunggu verifikasi admin.</string>
+    <string name="contrib_taken">Barcode ini sudah ada atau sedang menunggu verifikasi. Laporkan dari halaman produk bila datanya salah.</string>
+    <string name="contrib_empty_title">Belum ada kontribusi</string>
+    <string name="contrib_empty_body">Produk yang belum ada di basis data bisa kamu tambahkan dari halaman hasil scan.</string>
+    <string name="status_pending">Menunggu</string>
+    <string name="status_approved">Disetujui</string>
+    <string name="status_rejected">Ditolak</string>
+
+    <!-- Moderation -->
+    <string name="moderation_denied_title">Khusus admin</string>
+    <string name="moderation_denied_body">Akunmu tidak memiliki akses moderasi.</string>
+    <string name="moderation_tab_contrib">Kontribusi (%1$d)</string>
+    <string name="moderation_tab_reports">Laporan (%1$d)</string>
+    <string name="moderation_empty">Antrean kosong.</string>
+    <string name="moderation_check_data">Cocokkan dengan foto</string>
+    <string name="moderation_engine_preview">Hasil mesin aturan</string>
+    <string name="moderation_approve">Setujui</string>
+    <string name="moderation_approve_note">Data yang disetujui langsung tampil untuk semua pengguna.</string>
+    <string name="moderation_reject">Tolak</string>
+    <string name="moderation_reject_title">Tolak kontribusi</string>
+    <string name="moderation_reject_reason">Alasan penolakan</string>
+    <string name="moderation_saved">Tersimpan.</string>
+    <string name="moderation_report_reason">Alasan</string>
+    <string name="moderation_report_note">Keterangan</string>
+    <string name="moderation_open_product">Buka produk</string>
+    <string name="moderation_mark_done">Tandai selesai</string>
+
+    <!-- Onboarding -->
+    <string name="onb_1_title">Tiga cara cek</string>
+    <string name="onb_1_row1">Scan barcode</string>
+    <string name="onb_1_row1_body">Ambil komposisi, alergen, dan gizi dari data produk.</string>
+    <string name="onb_1_row2">Scan label komposisi</string>
+    <string name="onb_1_row2_body">Teks label dibaca di HP lalu bahan kritis ditandai.</string>
+    <string name="onb_1_row3">Makanan tanpa label</string>
+    <string name="onb_1_row3_body">Daftar hal yang perlu ditanyakan ke penjual.</string>
+    <string name="onb_2_title">Sebelum mulai</string>
+    <string name="onb_2_header">Batas GiziPedia</string>
+    <string name="onb_agree">Saya paham</string>
+    <string name="onb_3_title">Profil alergi</string>
+    <string name="onb_next">Lanjut</string>
+    <string name="onb_agree_next">Setuju dan lanjut</string>
+    <string name="onb_start">Mulai</string>
+    <string name="onb_skip_profile">Atur nanti</string>
+</resources>
