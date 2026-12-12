@@ -2,6 +2,7 @@ package id.ac.uii.gizipedia.ui.scan
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -35,6 +36,7 @@ class BarcodeScan internal constructor(val camera: () -> Unit, val gallery: () -
 
 /**
  * Barcode from Google's code scanner (no camera permission needed) or from a gallery photo.
+ * If the code scanner cannot run, the system camera takes a photo and the barcode is read from that.
  * Only valid EAN/UPC codes reach [onCode].
  */
 @Composable
@@ -49,8 +51,7 @@ fun rememberBarcodeScan(onCode: (String) -> Unit, onError: (String) -> Unit): Ba
         if (valid != null) code(valid) else error(context.getString(R.string.scan_invalid_code))
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    fun decode(uri: Uri) {
         scope.launch {
             try {
                 val options = BarcodeScannerOptions.Builder().setBarcodeFormats(MlBarcode.FORMAT_EAN_13, *FORMATS).build()
@@ -62,6 +63,11 @@ fun rememberBarcodeScan(onCode: (String) -> Unit, onError: (String) -> Unit): Ba
         }
     }
 
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) decode(uri)
+    }
+    val photo = rememberPhotoCapture(onPhoto = { decode(it) }, onError = { error(it) })
+
     return remember {
         BarcodeScan(
             camera = {
@@ -72,8 +78,9 @@ fun rememberBarcodeScan(onCode: (String) -> Unit, onError: (String) -> Unit): Ba
                 GmsBarcodeScanning.getClient(context, options).startScan()
                     .addOnSuccessListener { handle(it.rawValue) }
                     .addOnFailureListener { e ->
-                        val unavailable = e is MlKitException && e.errorCode == MlKitException.UNAVAILABLE
-                        error(context.getString(if (unavailable) R.string.scan_module_downloading else R.string.scan_failed))
+                        Log.w("BarcodeScan", "Code scanner failed", e)
+                        val cancelled = e is MlKitException && e.errorCode == MlKitException.CODE_SCANNER_CANCELLED
+                        if (!cancelled) photo.camera()
                     }
             },
             gallery = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },

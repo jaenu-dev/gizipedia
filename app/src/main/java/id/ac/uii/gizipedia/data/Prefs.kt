@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -67,6 +68,20 @@ class Prefs(context: Context) {
         prefs[CACHE] = all.toString()
     }
 
+    /** Counts one food photo for [today]; false once the daily limit is used up. */
+    suspend fun takePhotoQuota(today: String, max: Int = 20): Boolean {
+        var allowed = false
+        ds.edit { p ->
+            val used = if (p[PHOTO_DAY] == today) p[PHOTO_COUNT] ?: 0 else 0
+            if (used < max) {
+                p[PHOTO_DAY] = today
+                p[PHOTO_COUNT] = used + 1
+                allowed = true
+            }
+        }
+        return allowed
+    }
+
     suspend fun remoteRules(): String? = ds.data.first()[REMOTE_RULES]
     suspend fun setRemoteRules(json: String) = ds.edit { it[REMOTE_RULES] = json }
 
@@ -87,6 +102,8 @@ class Prefs(context: Context) {
         val HISTORY = stringPreferencesKey("history")
         val CACHE = stringPreferencesKey("product_cache")
         val REMOTE_RULES = stringPreferencesKey("remote_rules")
+        val PHOTO_DAY = stringPreferencesKey("photo_day")
+        val PHOTO_COUNT = intPreferencesKey("photo_count")
         const val MAX_HISTORY = 100
         const val MAX_CACHE = 200
         const val CACHE_TTL_MS = 30L * 24 * 60 * 60 * 1000
