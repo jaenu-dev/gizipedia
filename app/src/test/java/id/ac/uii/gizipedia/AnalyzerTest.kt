@@ -21,8 +21,10 @@ class AnalyzerTest {
             version = 1,
             rules = listOf(
                 Rule("babi", "Babi", Category.HARAM, listOf("babi", "lemak babi", "lard", "pork"), "Bersumber dari babi."),
-                Rule("khamr", "Minuman keras", Category.HARAM, listOf("rum", "angciu", "wine"), "Khamr.",
+                Rule("khamr", "Minuman keras", Category.HARAM, listOf("rum", "angciu", "wine", "beer", "bir"), "Khamr.",
                     exceptions = listOf("perisa rum")),
+                Rule("cuka_anggur", "Cuka anggur", Category.SYUBHAT, listOf("wine vinegar", "cuka wine"), "Cek."),
+                Rule("nama_bir", "Minuman bernama bir", Category.SYUBHAT, listOf("root beer", "bir pletok"), "Cek."),
                 Rule("perisa_rum", "Perisa rum", Category.SYUBHAT, listOf("perisa rum"), "Cek."),
                 Rule("gelatin", "Gelatin", Category.SYUBHAT, listOf("gelatin", "gelatine"), "Cek sumber.",
                     eCodes = listOf("e441"), exceptions = listOf("gelatin ikan")),
@@ -146,6 +148,26 @@ class AnalyzerTest {
     @Test fun sameInputSameOutput() {
         val t = "Gula, lemak babi, E471, susu. May contain peanut butter"
         assertEquals(run(t, setOf("susu")), run(t, setOf("susu")))
+    }
+
+    @Test fun negatedPorkNeedsCheckingNotHaram() {
+        listOf(
+            "Tidak mengandung babi", "Tanpa lard", "Pork free", "Non-babi", "Bebas dari unsur babi",
+            "Tanpa rum dan babi", "No pork, no lard",
+        ).forEach { assertEquals(it, HalalLevel.CHECK, run(it).halal) }
+    }
+
+    @Test fun negationDoesNotReachOtherIngredients() {
+        listOf(
+            "Tanpa pengawet, lemak babi", "Tidak mengandung babi. Komposisi: lemak babi", "Tanpa babi, rum",
+        ).forEach { assertEquals(it, HalalLevel.HARAM, run(it).halal) }
+    }
+
+    @Test fun vinegarAndBeerNamedDrinksNeedChecking() {
+        listOf("White wine vinegar", "Cuka wine", "Root beer", "Bir pletok").forEach {
+            assertEquals(it, HalalLevel.CHECK, run(it).halal)
+        }
+        assertEquals(HalalLevel.HARAM, run("Gula, beer").halal)
     }
 
     @Test fun barcodeChecksum() {

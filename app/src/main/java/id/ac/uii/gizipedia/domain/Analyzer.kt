@@ -68,10 +68,16 @@ class Analyzer(private val set: RuleSet) {
         fun mayContain(at: Int) = triggerAt.any { t -> t < at && s.substring(t, at).none { it == '.' } }
 
         val findings = mutableListOf<Finding>()
+        var negatedEnd = -1 // end of the last negated hit, so "tanpa alkohol dan babi" covers both
         for (h in ruleHits.sortedBy { it.start }) {
             val r = h.rule ?: continue
+            val negated = isNegated(s, h.start, h.end) || (negatedEnd >= 0 && LIST_GAP.matches(s.substring(negatedEnd, h.start)))
+            negatedEnd = if (negated) h.end else -1
+            // "tidak mengandung babi" still names pork: ask to check instead of dropping it or calling it haram.
+            val downgrade = negated && r.category == Category.HARAM
             findings += Finding(r.id, r.allergen, r.name, text.substring(n.origStart(h.start), n.origEnd(h.end)),
-                n.origStart(h.start), n.origEnd(h.end), r.category, mayContain(h.start), r.reason)
+                n.origStart(h.start), n.origEnd(h.end), if (downgrade) Category.SYUBHAT else r.category,
+                mayContain(h.start), if (downgrade) NEGATED_REASON else r.reason)
         }
         for (h in groupHits.sortedBy { it.start }) {
             val g = h.group ?: continue
@@ -171,6 +177,16 @@ class Analyzer(private val set: RuleSet) {
             val open = win.lastIndexOf('(')
             return open >= 0 && win.indexOf(')', open) < 0 && ADDITIVE.any { it in win }
         }
+
+        private const val NEGATED_REASON = "Teks menyebut produk bebas dari bahan ini. Pastikan lewat sertifikat halal."
+        private val NEGATION_BEFORE = Regex(
+            """(?<![\p{L}\p{N}])(?:(?:tidak mengandung|tanpa|bebas dari|bebas|no|free from|does not contain|contains no) (?:(?:unsur|bahan dari|bahan|turunan) )?|non[ -]?)$""",
+        )
+        private val NEGATION_AFTER = Regex("""^[ -]free(?![\p{L}\p{N}])""")
+        private val LIST_GAP = Regex(""" (?:dan|atau|maupun|and|or|nor|&|/) """)
+
+        private fun isNegated(s: String, start: Int, end: Int) =
+            NEGATION_BEFORE.containsMatchIn(s.substring(0, start)) || NEGATION_AFTER.containsMatchIn(s.substring(end))
 
         private fun isWord(c: Char) = c.isLetterOrDigit()
         private fun isBoundary(s: String, a: Int, b: Int) = (a == 0 || !isWord(s[a - 1])) && (b == s.length || !isWord(s[b]))
