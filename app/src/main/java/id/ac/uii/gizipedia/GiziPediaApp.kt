@@ -2,7 +2,9 @@ package id.ac.uii.gizipedia
 
 import android.app.Application
 import android.content.Context
+import id.ac.uii.gizipedia.data.AssetNutritionSource
 import id.ac.uii.gizipedia.data.Cloud
+import id.ac.uii.gizipedia.data.GeminiFoodRecognizer
 import id.ac.uii.gizipedia.data.OffClient
 import id.ac.uii.gizipedia.data.Prefs
 import id.ac.uii.gizipedia.data.ProductRepository
@@ -21,10 +23,11 @@ class AppContainer(context: Context) {
     val rules = RuleRepository(context, prefs, cloud)
 
     /** ML teammate: plug the Gemini recognizer in here (ML_HANDOFF.md). Null hides "Foto Makanan". */
-    val foodPhoto: FoodPhotoRecognizer? = null
+    val foodPhoto: FoodPhotoRecognizer? =
+        if (cloud.enabled) GeminiFoodRecognizer(prefs) else null
 
     /** ML teammate: plug the TKPI source in here. Null hides "Estimasi Gizi". */
-    val nutrition: NutritionSource? = null
+    val nutrition: NutritionSource? = AssetNutritionSource(context.applicationContext)
 
     /** Ingredient text read on the label screen, prefilled into the contribution form. */
     var draftIngredients: String? = null

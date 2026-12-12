@@ -46,7 +46,7 @@
     <string name="allergen_no_profile">Profil alergi belum diatur</string>
     <string name="allergen_no_profile_body">Ketuk untuk memilih alergen yang perlu diwaspadai.</string>
     <string name="allergen_from_product_data">Disebut di data produk</string>
-    <string name="estimate_label">Perkiraan berdasarkan TKPI, bukan hasil uji lab.</string>
+    <string name="estimate_label">Angka bertanda \"Perkiraan AI\" berasal dari AI, lainnya dari TKPI 2017 (Kemenkes RI). Bukan hasil uji lab.</string>
     <string name="source_off">Data: Open Food Facts (ODbL), disusun oleh relawan dan bisa keliru.</string>
     <string name="source_gizipedia">Data: kontribusi pengguna GiziPedia, sudah diverifikasi admin.</string>
 
@@ -162,7 +162,7 @@
 
     <!-- Nutrition estimate and food photo (enabled by the ML teammate) -->
     <string name="nutrition_estimate_title">Perkiraan Nilai Gizi</string>
-    <string name="nutrition_search">Cari makanan, mis. bakso sapi</string>
+    <string name="nutrition_search">Cari makanan, mis. tempe goreng</string>
     <string name="nutrition_add_hint">Ketuk untuk menambah 100 g</string>
     <string name="nutrition_portions">Porsi</string>
     <string name="nutrition_grams">Gram</string>
@@ -170,7 +170,7 @@
     <string name="nutrition_ai_estimate">Perkiraan AI</string>
     <string name="photo_title">Foto makanan</string>
     <string name="photo_tips">Foto dari atas, seluruh piring terlihat, cahaya terang.</string>
-    <string name="photo_privacy">Foto dikirim ke layanan AI Google untuk dikenali dan tidak disimpan GiziPedia.</string>
+    <string name="photo_privacy">Foto dikirim ke layanan AI Google untuk dikenali dan tidak disimpan GiziPedia. Google dapat memakai foto itu untuk memperbaiki layanannya, termasuk ditinjau manusia.</string>
     <string name="photo_recognizing">Mengenali makanan…</string>
     <string name="photo_failed">Makanan belum bisa dikenali. Coba lagi atau pilih manual.</string>
     <string name="photo_not_food">Foto ini tidak terlihat seperti makanan.</string>
@@ -252,7 +252,7 @@
     <string name="privacy_account">Akun</string>
     <string name="privacy_account_body">Bila membuat akun, email dan isi kontribusi atau laporanmu disimpan di Firebase (Google) untuk diverifikasi admin.</string>
     <string name="privacy_photos">Foto</string>
-    <string name="privacy_photos_body">Foto label untuk dibaca teksnya diproses di HP. Foto kontribusi dikirim ke server hanya saat kamu menekan Kirim, setelah metadata lokasinya dibuang.</string>
+    <string name="privacy_photos_body">Foto label untuk dibaca teksnya diproses di HP. Foto kontribusi dikirim ke server hanya saat kamu menekan Kirim, setelah metadata lokasinya dibuang. Foto makanan dikirim ke layanan AI Google untuk dikenali. Di paket gratis, Google dapat memakainya untuk memperbaiki layanan, termasuk ditinjau manusia.</string>
     <string name="privacy_rights">Hakmu</string>
     <string name="privacy_rights_body">Kamu bisa menghapus akun beserta kontribusinya dari menu Profil. Pertanyaan soal data bisa disampaikan ke tim pengembang.</string>
 
