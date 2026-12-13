@@ -20,7 +20,8 @@ private const val GEMINI_MODEL = "gemini-3.8-flash"
 // Same ids as assets/tanya_penjual.json.
 private val CATEGORIES = listOf(
     "gorengan", "bakso", "mi_ayam", "chinese_food", "sate", "roti_kue",
-    "martabak", "minuman", "olahan_daging", "sambal_bumbu", "none",
+    "martabak", "minuman", "olahan_daging", "sambal_bumbu",
+    "seblak", "cilok", "siomay", "none",
 )
 
 private val FOOD_SCHEMA = Schema.obj(

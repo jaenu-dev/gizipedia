@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {"id": "gorengan", "name": "Gorengan",
      "critical": ["Minyak goreng dipakai bergantian untuk bahan lain", "Adonan tepung bisa memakai pengembang atau perisa"],
@@ -26,9 +26,9 @@
      "allergens": ["gluten", "susu", "telur", "kacang_pohon"],
      "questions": ["Ada rum atau esens rum di adonannya?", "Pakai gelatin? Gelatin apa?", "Mentega atau margarinnya merek apa?"]},
     {"id": "martabak", "name": "Martabak",
-     "critical": ["Margarin atau mentega", "Isian daging (martabak telur)", "Topping keju dan susu"],
+     "critical": ["Margarin, mentega, atau shortening", "Kuas oles (bisa dari bulu babi)", "Isian daging dan asal sembelihannya (martabak telur)", "Topping keju, cokelat, dan susu"],
      "allergens": ["gluten", "telur", "susu", "kacang_tanah"],
-     "questions": ["Pakai mentega atau margarin merek apa?", "Isian dagingnya daging apa?", "Topping kacangnya kacang tanah?"]},
+     "questions": ["Pakai mentega atau margarin merek apa?", "Kuas olesnya dari bulu atau plastik/silikon?", "Isian dagingnya daging apa, belinya di mana?", "Keju dan cokelatnya merek apa?", "Topping kacangnya kacang tanah?"]},
     {"id": "minuman", "name": "Minuman & boba",
      "critical": ["Jelly atau puding dari gelatin", "Krimer dan topping", "Sirup dan perisa"],
      "allergens": ["susu", "kedelai"],
@@ -41,5 +41,18 @@
      "critical": ["Terasi atau ebi", "Kecap ikan dan saus tiram", "Minyak untuk menumis"],
      "allergens": ["krustasea", "ikan", "moluska", "kedelai"],
      "questions": ["Sambalnya pakai terasi atau ebi?", "Ada kecap ikan atau saus tiram?", "Minyaknya minyak apa?"]}
+ ,
+    {"id": "seblak", "name": "Seblak",
+     "critical": ["Isian olahan daging (sosis, bakso, ceker)", "Kaldu dan bumbu penyedap", "Kerupuk dan minyak untuk menumis", "Kencur, cabai, dan bumbu racikan bisa dicampur terasi"],
+     "allergens": ["gluten", "telur", "krustasea", "ikan"],
+     "questions": ["Sosis dan baksonya merek apa, boleh lihat kemasannya?", "Kaldu bubuk atau penyedapnya merek apa?", "Cekernya beli di mana?", "Bumbunya pakai terasi atau ebi?", "Dimasak di wajan yang sama dengan menu lain?"]},
+    {"id": "cilok", "name": "Cilok & cireng",
+     "critical": ["Isian daging, urat, atau lemak", "Kaldu dan penyedap di adonan", "Saus kacang, saus botolan, dan kecap"],
+     "allergens": ["gluten", "kacang_tanah", "kedelai", "ikan"],
+     "questions": ["Isiannya daging apa, ada campuran lain?", "Dagingnya beli atau digiling di mana?", "Adonannya pakai kaldu atau penyedap apa?", "Saus dan kecapnya merek apa?"]},
+    {"id": "siomay", "name": "Siomay & batagor",
+     "critical": ["Jenis daging atau ikan di adonan", "Penyedap, kecap, dan saus", "Minyak goreng (batagor) dan bumbu kacang"],
+     "allergens": ["ikan", "gluten", "kacang_tanah", "kedelai", "telur", "krustasea"],
+     "questions": ["Isinya ikan, ayam, atau daging lain?", "Ada campuran daging babi atau minyak babi?", "Kecap, saus, dan penyedapnya merek apa?", "Digoreng bareng makanan lain?"]}
   ]
 }
