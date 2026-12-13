@@ -12,7 +12,7 @@ Aplikasi Android (Kotlin, Jetpack Compose) untuk mengecek **indikasi** bahan kri
 | Scan label komposisi | Foto label → OCR ML Kit di HP → teks dicek pengguna → dianalisis | Tidak |
 | Cek halal dan alergen | Daftar bahan kritis + 14 kelompok alergen, termasuk kode E dan salah ketik OCR | Tidak |
 | Profil alergi | Disimpan hanya di HP, menandai alergen di setiap hasil | Tidak |
-| Tanya Penjual | Pertanyaan siap pakai untuk 10 jenis makanan tanpa label | Tidak |
+| Tanya Penjual | Pertanyaan siap pakai untuk 13 jenis makanan tanpa label | Tidak |
 | Ensiklopedia | Penjelasan bahan kritis dan kode E | Tidak |
 | Akun, kontribusi, moderasi | Pengguna menambah produk, admin menyetujui | Ya (Firebase) |
 | Foto Makanan, estimasi gizi | Gemini dan data TKPI, sedang dikerjakan ([ML_HANDOFF.md](ML_HANDOFF.md)) | Ya |
@@ -54,7 +54,7 @@ cd firestore-tests && npm install && npm test
 ```
 app/src/main/
 ├─ assets/rules.json           daftar bahan kritis + alergen (DRAF, perlu validasi)
-├─ assets/tanya_penjual.json   10 kategori makanan tanpa label
+├─ assets/tanya_penjual.json   13 kategori makanan tanpa label
 └─ java/id/ac/uii/gizipedia/
    ├─ GiziPediaApp.kt          AppContainer (DI manual)
    ├─ domain/                  Analyzer (pure Kotlin), Barcode, model, seam ML
